@@ -6,9 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "biome check src",
+    "check:write": "biome check --write src",
+    "format": "biome format --write src",
+    "lint": "biome lint src"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "vite": "^8.3.4"
   }
 }
