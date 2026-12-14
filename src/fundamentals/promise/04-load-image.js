@@ -11,10 +11,10 @@ function loadImage(src) {
     const img = new Image();
 
     img.onload = () => {
-      resolve('画像の読み込み完了');
+      resolve(img);
     };
     img.onerror = () => {
-      reject(new Error('画像の読み込みエラー'));
+      reject(new Error("画像の読み込みエラー"));
     };
 
     img.src = src;
@@ -22,8 +22,8 @@ function loadImage(src) {
 }
 
 async function initHero() {
-  const $target = document.querySelector('.p-hero__image img');
-  const $error = document.querySelector('.p-hero__error');
+  const $target = document.querySelector(".p-hero__image img");
+  const $error = document.querySelector(".p-hero__error");
 
   if (!$target || !$error) return;
 
@@ -39,4 +39,19 @@ async function initHero() {
   }
 }
 
-initHero();
+async function renderImage(src,container) {
+  if(!container) return;
+
+  container.classList.add('is-loading');
+  container.textContent = '読み込み中';
+  
+  try {
+    const img = await loadImage(src);
+    container.replaceChildren(img);
+  } catch(error) {
+    console.error(error);
+    container.textContent = '画像の読み込みに失敗しました';
+  } finally {
+    container.classList.remove('is-loading');
+  }
+}
